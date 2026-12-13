@@ -9,9 +9,10 @@ enum AttendStatus { attended, late, absent, excused, cancelled }
 
 const absenceReasons = ['공결', '아파서', '늦잠', '알바', '그냥', '기타'];
 
-final demoNow = DateTime(2026, 11, 24, 13, 18);
+/// 시연 시계: 발표일(종강일) 12/14(월) 15:18 — 앱프로그래밍(1) 15:00 수업이 18분 지난 시각
+final demoNow = DateTime(2026, 12, 14, 15, 18);
 
-/// 시연 중 홈 날짜를 길게 누르면 하루 넘어간다 (화 → 수: 수업 없는 날 화면). 0이면 원래 시연 시계.
+/// 시연 중 홈 날짜를 길게 누르면 하루 전으로 간다 (월 → 일: 수업 없는 날 화면). 0이면 원래 시연 시계.
 int demoDayOffset = 0;
 
 class ClassSession {
@@ -339,9 +340,9 @@ class AttendanceBook {
     final todays = sessionsOn(today);
     if (todays.length > 1) record(todays.first, AttendStatus.attended);
 
-    final demoSubject = todays.length > 1 ? todays[1].subject.name : '';
+    final todaySubjects = {for (final s in todays) s.subject.name};
     final cutoff = today.subtract(const Duration(days: 14));
-    final candidates = past.where((s) => s.date.isBefore(cutoff) && s.subject.name != demoSubject).toList()
+    final candidates = past.where((s) => s.date.isBefore(cutoff) && !todaySubjects.contains(s.subject.name)).toList()
       ..shuffle(Random(7));
     const reasons = ['늦잠', '늦잠', '그냥', '늦잠', '아파서', '그냥', '늦잠', '알바'];
     var n = 0;

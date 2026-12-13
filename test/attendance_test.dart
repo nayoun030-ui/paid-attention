@@ -7,10 +7,13 @@ import 'package:paid_attention/model/attendance.dart';
 import 'package:paid_attention/model/onboarding_data.dart';
 import 'package:paid_attention/model/rules.dart';
 
+/// 피그마 · 슬라이드 숫자는 11/24(화) 13:18 기준으로 만들었다 → 테스트는 이 시각으로 고정
+DateTime scenarioNow() => DateTime(2026, 11, 24, 13, 18);
+
 void main() {
   AttendanceBook demoBook() {
     final data = OnboardingData()..subjects = demoTimetable();
-    return AttendanceBook(data)..seedDemoHistory();
+    return AttendanceBook(data, clock: scenarioNow)..seedDemoHistory();
   }
 
   test('시연 날(11/24 화) 홈 숫자가 피그마 05와 같다', () {
@@ -190,7 +193,9 @@ void main() {
     expect(joined.members.length, 4);
     expect(joined.ranking.first.name, '현우');
     expect(joined.piggyTotal, 12400);
-    final restored = DemoGroupRepository(AttendanceBook(OnboardingData.fromJson(book.data.toJson())));
+    final restored = DemoGroupRepository(
+      AttendanceBook(OnboardingData.fromJson(book.data.toJson()), clock: scenarioNow),
+    );
     expect(restored.current?.name, '성결 3총사');
     await restored.leave();
     expect(restored.book.data.groupName, isNull);
@@ -228,7 +233,7 @@ void main() {
 
   test('성적표: 종강 전엔 미리보기(D-day), 종강일부터 종강 성적표', () {
     final d = OnboardingData()..subjects = demoTimetable();
-    final mid = AttendanceBook(d); // 시연 시계 11/24
+    final mid = AttendanceBook(d, clock: scenarioNow); // 학기 중 11/24
     expect(mid.daysToEnd, 20);
     expect(mid.semesterOver, isFalse);
     final last = AttendanceBook(d, clock: () => DateTime(2026, 12, 14, 18));

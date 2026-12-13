@@ -33,7 +33,7 @@ flutter run -d chrome          # 웹으로 실행
 flutter test                   # 자동 테스트
 ```
 
-- 시연을 위해 현재 시각을 `lib/model/attendance.dart`의 `demoNow`(2026-11-24 13:18)로 고정했습니다.
+- 시연을 위해 현재 시각을 `lib/model/attendance.dart`의 `demoNow`(2026-12-14 15:18, 발표일)로 고정했습니다.
 - `?screen=05`처럼 주소 뒤에 화면 번호를 붙이면 해당 화면을 바로 열 수 있습니다 (`lib/main.dart`의 `previewScreen` 참고).
 
 ## 폴더 구조

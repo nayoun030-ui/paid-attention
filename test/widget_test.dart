@@ -26,7 +26,7 @@ void main() {
     expect(d.weeks, 15);
   });
 
-  testWidgets('시연: 홈 날짜를 길게 누르면 수요일(수업 없는 날)로 넘어갔다가 다시 돌아온다', (tester) async {
+  testWidgets('시연: 홈 날짜를 길게 누르면 일요일(수업 없는 날)로 갔다가 다시 돌아온다', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -37,19 +37,19 @@ void main() {
     });
     await tester.pumpWidget(MaterialApp(home: homeFor(OnboardingData()..subjects = demoTimetable())));
     await tester.pump();
-    expect(find.text('11월 24일'), findsOneWidget);
-    expect(find.text('대학영어'), findsOneWidget);
+    expect(find.text('12월 14일'), findsOneWidget);
+    expect(find.text('앱프로그래밍(1)'), findsOneWidget);
 
-    await tester.longPress(find.text('11월 24일'));
+    await tester.longPress(find.text('12월 14일'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('11월 25일'), findsOneWidget);
-    expect(find.text('WEDNESDAY'), findsOneWidget);
-    expect(find.text('대학영어'), findsNothing); // 수업 카드 대신 수업 없는 날 패널
+    expect(find.text('12월 13일'), findsOneWidget);
+    expect(find.text('SUNDAY'), findsOneWidget);
+    expect(find.text('앱프로그래밍(1)'), findsNothing); // 수업 카드 대신 수업 없는 날 패널
 
     await tester.pump(const Duration(seconds: 2)); // 가운데 토스트가 사라질 때까지
-    await tester.longPress(find.text('11월 25일'));
+    await tester.longPress(find.text('12월 13일'));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('11월 24일'), findsOneWidget);
+    expect(find.text('12월 14일'), findsOneWidget);
     await tester.pump(const Duration(seconds: 2));
   });
 }

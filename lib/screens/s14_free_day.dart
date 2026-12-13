@@ -148,7 +148,14 @@ class _FreeDayPanelState extends State<FreeDayPanel> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    holiday != null ? '${holiday.longLabel}이라 쉬어요' : '오늘은 원래 수업이 없는 ${weekdayKo[book.today.weekday]}요일',
+                    holiday != null
+                        ? '${holiday.longLabel}이라 쉬어요'
+                        : book.today.weekday > 5
+                        ? '오늘은 쉬는 ${weekdayKo[book.today.weekday]}요일'
+                        : '오늘은 원래 수업이 없는 ${weekdayKo[book.today.weekday]}요일',
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.ellipsis,
                     style: noto(15, w700, height: 18 / 15),
                   ),
                   const SizedBox(height: 4),

@@ -90,7 +90,7 @@ Widget previewScreen(String screen) {
     '153' => homeFor(withSubjects, overlay: HomeOverlay.lateSuggest),
     '14h' => homeFor(withSubjects, clock: () => DateTime(2026, 10, 5, 15, 48)),
     '16' => homeFor(withSubjects, overlay: HomeOverlay.limit),
-    '14' => homeFor(withSubjects, clock: () => demoNow.add(const Duration(days: 3))),
+    '14' => homeFor(withSubjects, clock: () => DateTime(2026, 11, 27, 13, 18)),
     '23' => UnrecordedScreen(book: AttendanceBook(withSubjects)..seedDemoHistory()),
     '08' => ReportScreen(book: AttendanceBook(withSubjects)..seedDemoHistory()),
     '05s' => homeFor(withSubjects, overlay: HomeOverlay.sheet),

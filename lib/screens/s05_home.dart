@@ -52,8 +52,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     final todays = book.sessionsOn(book.today);
-    if (widget.initialOverlay != HomeOverlay.none && widget.initialTarget < todays.length) {
-      final s = todays[widget.initialTarget];
+    if (widget.initialOverlay != HomeOverlay.none && todays.isNotEmpty) {
+      final s = todays[widget.initialTarget.clamp(0, todays.length - 1)];
       if (widget.initialOverlay == HomeOverlay.limit) {
         book.record(s, AttendStatus.absent, reason: '늦잠');
       }
@@ -190,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
           // 시연용: 날짜를 길게 누르면 다음 날(수업 없는 날)로 넘어갔다가, 한 번 더 누르면 돌아온다
           child: GestureDetector(
             onLongPress: () {
-              setState(() => demoDayOffset = demoDayOffset == 0 ? 1 : 0);
+              setState(() => demoDayOffset = demoDayOffset == 0 ? -1 : 0);
               final d = book.today;
               showCenterToast(context, '시연 시계 · ${d.month}월 ${d.day}일 ${_weekdayKo[d.weekday]}요일');
             },
